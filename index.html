@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Fikri Fauzan — Independent Financial Market Analyst & Trader</title>
+    <meta name="description" content="Portofolio resmi Muhammad Fikri Fauzan, Independent Financial Market Analyst & Trader dari Bogor, Indonesia.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060911',
+                        charcoal: '#0D1320',
+                        charcoalLight: '#131C2E',
+                        emeraldBull: '#10B981',
+                        goldAccent: '#D4AF37',
+                        slateMuted: '#94A3B8',
+                        iceWhite: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* Base & Scrollbar Styling */
+        body {
+            background-color: #060911;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060911;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Institutional Card & Hover Glow */
+        .inst-card {
+            background: rgba(13, 19, 32, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .inst-card:hover {
+            border-color: rgba(16, 185, 129, 0.35);
+            box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.14);
+        }
+
+        .gold-card {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.08) 0%, rgba(13, 19, 32, 0.95) 60%);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .gold-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 12px 32px -12px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Ambient Financial Grid Backdrop */
+        .hero-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 55%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 55%, transparent 100%);
+        }
+
+        /* Subtle Floating Animation for Hero Chart Backdrop */
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 0.28; transform: translateY(0px); }
+            50% { opacity: 0.42; transform: translateY(-6px); }
+        }
+        .animate-chart-bg {
+            animation: pulseSlow 8s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emeraldBull/30 selection:text-iceWhite">
+
+    <!-- =========================================================
+         STICKY GLASSMORPHIC NAVIGATION BAR
+    ========================================================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/[0.08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+                <!-- Left: Monogram Badge & Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emeraldBull/20 to-emeraldBull/5 border border-emeraldBull/40 flex items-center justify-center font-mono text-xs font-bold text-emeraldBull tracking-tighter group-hover:border-emeraldBull transition-colors">
+                        MFF
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm sm:text-base font-bold text-iceWhite tracking-tight leading-none">Fikri Fauzan</span>
+                        <span class="text-[10px] font-mono text-slateMuted uppercase tracking-widest mt-0.5 hidden sm:block">Market Analyst</span>
+                    </div>
+                </a>
+
+                <!-- Center: Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateMuted">
+                    <a href="#about" class="hover:text-iceWhite transition-colors" data-i18n="nav_about">Profil</a>
+                    <a href="#methodology" class="hover:text-iceWhite transition-colors" data-i18n="nav_methodology">Metodologi</a>
+                    <a href="#track-record" class="hover:text-iceWhite transition-colors" data-i18n="nav_track">Track Record</a>
+                    <a href="#experience" class="hover:text-iceWhite transition-colors" data-i18n="nav_experience">Pengalaman</a>
+                    <a href="#contact" class="hover:text-iceWhite transition-colors" data-i18n="nav_contact">Kontak</a>
+                </nav>
+
+                <!-- Right: Language Toggle & CTA -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Bilingual ID/EN Switch -->
+                    <button id="langToggle" type="button" aria-label="Toggle Language"
+                        class="flex items-center bg-charcoal border border-white/10 rounded-lg p-0.5 text-xs font-mono font-semibold">
+                        <span id="langID" class="px-2 py-1 rounded-md bg-emeraldBull/20 text-emeraldBull transition-all">ID</span>
+                        <span id="langEN" class="px-2 py-1 rounded-md text-slateMuted hover:text-iceWhite transition-all">EN</span>
+                    </button>
+
+                    <!-- Desktop CTA -->
+                    <a href="#contact"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emeraldBull hover:bg-emerald-400 text-obsidian font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-emeraldBull/20"
+                        data-i18n="nav_cta">
+                        Hubungi Saya
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Open Menu"
+                        class="md:hidden p-2 rounded-lg bg-charcoal border border-white/10 text-slateMuted hover:text-iceWhite">
+                        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-1">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateMuted hover:text-iceWhite hover:bg-white/5" data-i18n="nav_about">Profil</a>
+            <a href="#methodology" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateMuted hover:text-iceWhite hover:bg-white/5" data-i18n="nav_methodology">Metodologi</a>
+            <a href="#track-record" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateMuted hover:text-iceWhite hover:bg-white/5" data-i18n="nav_track">Track Record</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateMuted hover:text-iceWhite hover:bg-white/5" data-i18n="nav_experience">Pengalaman</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateMuted hover:text-iceWhite hover:bg-white/5" data-i18n="nav_contact">Kontak</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block w-full text-center px-4 py-2.5 rounded-lg bg-emeraldBull text-obsidian font-semibold text-sm" data-i18n="nav_cta">Hubungi Saya</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             SECTION 1: HERO SECTION
+        ========================================================== -->
+        <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+            <!-- Ambient Financial Grid & Candlestick SVG Backdrop -->
+            <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+            <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[780px] h-[340px] bg-emeraldBull/10 blur-[130px] rounded-full pointer-events-none"></div>
+
+            <!-- Subtle Institutional Candlestick Backdrop -->
+            <div class="absolute inset-x-0 top-20 flex justify-center pointer-events-none opacity-30 animate-chart-bg overflow-hidden">
+                <svg viewBox="0 0 1200 320" class="w-full max-w-6xl h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 240 L120 215 L230 230 L340 165 L450 185 L560 120 L680 140 L790 95 L910 115 L1030 65 L1200 85" stroke="url(#heroLine)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <g opacity="0.5">
+                        <line x1="160" y1="180" x2="160" y2="250" stroke="#10B981" stroke-width="1.5"/>
+                        <rect x="154" y="195" width="12" height="36" rx="2" fill="#10B981"/>
+                        <line x1="280" y1="150" x2="280" y2="225" stroke="#94A3B8" stroke-width="1.5"/>
+                        <rect x="274" y="168" width="12" height="32" rx="2" fill="#334155"/>
+                        <line x1="420" y1="130" x2="420" y2="205" stroke="#10B981" stroke-width="1.5"/>
+                        <rect x="414" y="145" width="12" height="40" rx="2" fill="#10B981"/>
+                        <line x1="740" y1="75" x2="740" y2="150" stroke="#10B981" stroke-width="1.5"/>
+                        <rect x="734" y="90" width="12" height="38" rx="2" fill="#10B981"/>
+                        <line x1="960" y1="55" x2="960" y2="135" stroke="#D4AF37" stroke-width="1.5"/>
+                        <rect x="954" y="72" width="12" height="36" rx="2" fill="#D4AF37"/>
+                    </g>
+                    <defs>
+                        <linearGradient id="heroLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#10B981" stop-opacity="0"/>
+                            <stop offset="0.5" stop-color="#10B981" stop-opacity="0.7"/>
+                            <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <!-- Status Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal/90 border border-white/10 text-xs sm:text-sm font-mono text-slateMuted mb-6 shadow-md">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldBull opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldBull"></span>
+                        </span>
+                        <span data-i18n="hero_pill">Independent Financial Market Analyst &amp; Trader • 2023 – Present</span>
+                    </div>
+
+                    <!-- H1 -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-iceWhite leading-[1.12] mb-5">
+                        Muhammad Fikri Fauzan
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed max-w-2xl mx-auto mb-9" data-i18n="hero_subtitle">
+                        Menganalisis pasar keuangan global melalui pendekatan multidimensi—mengintegrasikan makroekonomi, fundamental, teknikal, dan psikologi pasar untuk pengambilan keputusan berbasis data.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
+                        <a href="#track-record"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emeraldBull hover:bg-emerald-400 text-obsidian font-bold text-sm sm:text-base transition-all shadow-lg shadow-emeraldBull/25">
+                            <span data-i18n="hero_cta_primary">Lihat Track Record</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </a>
+                        <a href="#contact"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-charcoal/80 hover:bg-charcoalLight border border-white/15 hover:border-white/30 text-iceWhite font-semibold text-sm sm:text-base transition-all">
+                            <span data-i18n="hero_cta_secondary">Hubungi Saya</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Metric Strip (4 Glassmorphic Stat Cards) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Stat 1 -->
+                    <div class="inst-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono uppercase tracking-wider text-slateMuted" data-i18n="stat1_tag">Pengalaman</span>
+                            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                        </div>
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-iceWhite tabular-nums" data-i18n="stat1_val">2–3 Tahun</div>
+                        <p class="text-xs text-slateMuted mt-1.5" data-i18n="stat1_desc">Riset &amp; Analisis Pasar (2023–2026)</p>
+                    </div>
+
+                    <!-- Stat 2 -->
+                    <div class="inst-card rounded-2xl p-5 border-emeraldBull/25">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono uppercase tracking-wider text-emeraldBull" data-i18n="stat2_tag">Realized P/L</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emeraldBull/15 text-emeraldBull">MT5</span>
+                        </div>
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-emeraldBull tabular-nums">+$591.68</div>
+                        <p class="text-xs text-slateMuted mt-1.5" data-i18n="stat2_desc">Net Realized Profit (Jul–Des 2026)</p>
+                    </div>
+
+                    <!-- Stat 3 -->
+                    <div class="inst-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono uppercase tracking-wider text-slateMuted" data-i18n="stat3_tag">Likuiditas</span>
+                            <span class="w-2 h-2 rounded-full bg-emeraldBull"></span>
+                        </div>
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-iceWhite tabular-nums">$4,116.00</div>
+                        <p class="text-xs text-slateMuted mt-1.5" data-i18n="stat3_desc">Total Withdrawal Terealisasi</p>
+                    </div>
+
+                    <!-- Stat 4 -->
+                    <div class="gold-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono uppercase tracking-wider text-goldAccent" data-i18n="stat4_tag">Sertifikasi</span>
+                            <svg class="w-4 h-4 text-goldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-iceWhite">Maven Trading</div>
+                        <p class="text-xs text-goldAccent/90 mt-1.5" data-i18n="stat4_desc">Certified Evaluation Challenge</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: PROFIL & 4-PILLAR MULTIDIMENSIONAL METHODOLOGY
+        ========================================================== -->
+        <section id="about" class="py-20 border-t border-white/[0.06]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Executive Bio Block -->
+                <div class="reveal inst-card rounded-3xl p-6 sm:p-10 mb-16">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-4">
+                            <span class="inline-block font-mono text-xs uppercase tracking-widest text-emeraldBull mb-2" data-i18n="about_kicker">01 // Profil Eksekutif</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-iceWhite tracking-tight" data-i18n="about_title">Riset Terstruktur &amp; Disiplin Eksekusi</h2>
+                            <div class="mt-4 flex items-center gap-2 text-xs font-mono text-slateMuted">
+                                <svg class="w-4 h-4 text-emeraldBull" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span>Bogor, Indonesia • SMAN 2 Bogor</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-8 lg:border-l lg:border-white/10 lg:pl-8">
+                            <p class="text-base sm:text-lg text-slate-300 leading-relaxed" data-i18n="about_bio">
+                                Pelajar SMAN 2 Bogor dengan pengalaman mempelajari dan menganalisis pasar keuangan secara mandiri selama 2–3 tahun (2023–2026) serta praktik trading intensif selama 6 bulan terakhir. Berfokus pada riset pasar keuangan, analisis perilaku pasar, serta pengambilan keputusan yang disiplin dan terukur.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Pillar Methodology -->
+                <div id="methodology" class="scroll-mt-24">
+                    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="inline-block font-mono text-xs uppercase tracking-widest text-emeraldBull mb-2" data-i18n="meth_kicker">02 // Kerangka Analisis</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-iceWhite tracking-tight" data-i18n="meth_title">Metodologi Multidimensi 4 Pilar</h2>
+                        </div>
+                        <p class="text-sm text-slateMuted max-w-md" data-i18n="meth_sub">
+                            Setiap keputusan transaksi dibangun di atas konfluensi konteks makro, katalis fundamental, struktur harga, dan kontrol risiko asimetris.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Pillar 1 -->
+                        <div class="reveal inst-card rounded-2xl p-6 sm:p-7 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-emeraldBull/10 border border-emeraldBull/25 flex items-center justify-center text-emeraldBull">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-xs text-slateMuted">PILLAR 01</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-iceWhite mb-2.5 group-hover:text-emeraldBull transition-colors">Macroeconomic Analysis</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="pillar1_desc">
+                                Memetakan siklus ekonomi global, kebijakan bank sentral, suku bunga, dan sentimen risk-on/risk-off sebagai konteks utama pergerakan indeks dan komoditas.
+                            </p>
+                        </div>
+
+                        <!-- Pillar 2 -->
+                        <div class="reveal inst-card rounded-2xl p-6 sm:p-7 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-emeraldBull/10 border border-emeraldBull/25 flex items-center justify-center text-emeraldBull">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-xs text-slateMuted">PILLAR 02</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-iceWhite mb-2.5 group-hover:text-emeraldBull transition-colors">Fundamental Analysis</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="pillar2_desc">
+                                Mengidentifikasi katalis ekonomi utama, rilis data makro (inflasi, tenaga kerja, kebijakan moneter), serta dampaknya terhadap valuasi instrumen.
+                            </p>
+                        </div>
+
+                        <!-- Pillar 3 -->
+                        <div class="reveal inst-card rounded-2xl p-6 sm:p-7 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-emeraldBull/10 border border-emeraldBull/25 flex items-center justify-center text-emeraldBull">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-xs text-slateMuted">PILLAR 03</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-iceWhite mb-2.5 group-hover:text-emeraldBull transition-colors">Technical Analysis</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="pillar3_desc">
+                                Pembacaan struktur pasar multi-timeframe (termasuk eksekusi H1), identifikasi likuiditas, area supply-demand, dan momentum price action.
+                            </p>
+                        </div>
+
+                        <!-- Pillar 4 -->
+                        <div class="reveal inst-card rounded-2xl p-6 sm:p-7 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-xs text-goldAccent">PILLAR 04</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-iceWhite mb-2.5 group-hover:text-goldAccent transition-colors">Market Psychology &amp; Risk Control</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="pillar4_desc">
+                                Pengelolaan risiko asimetris (Asymmetric Risk-to-Reward): menjaga batas kerugian tetap ketat dengan stop-loss terukur sambil memaksimalkan posisi profit saat tren terkonfirmasi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: INTERACTIVE TRADING TRACK RECORD & ANALYTICS
+        ========================================================== -->
+        <section id="track-record" class="py-20 border-t border-white/[0.06] scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Timeframe Badge -->
+                <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="inline-block font-mono text-xs uppercase tracking-widest text-emeraldBull mb-2" data-i18n="track_kicker">03 // Kinerja Terverifikasi</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-iceWhite tracking-tight" data-i18n="track_title">Trading Track Record &amp; Analytics</h2>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-emeraldBull/30 text-xs font-mono text-emeraldBull w-fit">
+                        <span class="w-2 h-2 rounded-full bg-emeraldBull"></span>
+                        <span data-i18n="track_badge">Periode Praktik Intensif: Juli – Desember 2026 (MT5 Record)</span>
+                    </div>
+                </div>
+
+                <!-- Account Summary Row (5 KPI Cards) -->
+                <div class="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 mb-8">
+                    <div class="inst-card rounded-2xl p-4 sm:p-5 border-emeraldBull/35 bg-emeraldBull/[0.04]">
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-emeraldBull mb-1" data-i18n="kpi_net">Net Profit</div>
+                        <div class="font-mono text-xl sm:text-2xl font-bold text-emeraldBull tabular-nums">+$591.68</div>
+                    </div>
+                    <div class="inst-card rounded-2xl p-4 sm:p-5">
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-slateMuted mb-1" data-i18n="kpi_dep">Total Deposit</div>
+                        <div class="font-mono text-xl sm:text-2xl font-bold text-iceWhite tabular-nums">$4,457.00</div>
+                    </div>
+                    <div class="inst-card rounded-2xl p-4 sm:p-5">
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-slateMuted mb-1" data-i18n="kpi_wd">Total Withdrawal</div>
+                        <div class="font-mono text-xl sm:text-2xl font-bold text-iceWhite tabular-nums">$4,116.00</div>
+                    </div>
+                    <div class="inst-card rounded-2xl p-4 sm:p-5">
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-slateMuted mb-1" data-i18n="kpi_bal">Current Balance</div>
+                        <div class="font-mono text-xl sm:text-2xl font-bold text-iceWhite tabular-nums">$932.68</div>
+                    </div>
+                    <div class="inst-card rounded-2xl p-4 sm:p-5 col-span-2 sm:col-span-1">
+                        <div class="text-[11px] font-mono uppercase tracking-wider text-goldAccent mb-1" data-i18n="kpi_peak">Peak Single Trade</div>
+                        <div class="font-mono text-xl sm:text-2xl font-bold text-iceWhite tabular-nums">+$1,345.10</div>
+                        <div class="text-[10px] font-mono text-slateMuted mt-0.5">$US100i • BUY</div>
+                    </div>
+                </div>
+
+                <!-- Interactive Charts Grid -->
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+                    <!-- Chart 1: Asymmetric Risk-to-Reward Bar Chart -->
+                    <div class="lg:col-span-8 inst-card rounded-2xl p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-iceWhite" data-i18n="chart1_title">Highlight Eksekusi &amp; Asymmetric Risk-to-Reward</h3>
+                                <p class="text-xs text-slateMuted mt-0.5" data-i18n="chart1_sub">Perbandingan top realized winning trades vs rentang stop-loss terkontrol (-$143 s/d -$157)</p>
+                            </div>
+                            <div class="flex items-center gap-3 text-[11px] font-mono">
+                                <span class="flex items-center gap-1.5 text-emeraldBull"><span class="w-2.5 h-2.5 rounded-sm bg-emeraldBull"></span>Win</span>
+                                <span class="flex items-center gap-1.5 text-rose-400"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Capped SL</span>
+                            </div>
+                        </div>
+                        <div class="relative h-64 sm:h-72 w-full">
+                            <canvas id="rrChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Instrument Focus Doughnut -->
+                    <div class="lg:col-span-4 inst-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-iceWhite" data-i18n="chart2_title">Fokus Instrumen Pasar</h3>
+                            <p class="text-xs text-slateMuted mt-0.5" data-i18n="chart2_sub">Distribusi eksposur utama pada indeks AS, komoditas emas, dan kripto</p>
+                        </div>
+                        <div class="relative h-52 w-full my-4 flex items-center justify-center">
+                            <canvas id="instrumentChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-mono pt-2 border-t border-white/[0.06]">
+                            <div class="flex items-center justify-between text-slate-300"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emeraldBull"></span>US100</span><span>58%</span></div>
+                            <div class="flex items-center justify-between text-slate-300"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-goldAccent"></span>GOLD</span><span>16%</span></div>
+                            <div class="flex items-center justify-between text-slate-300"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>US30</span><span>10%</span></div>
+                            <div class="flex items-center justify-between text-slate-300"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-400"></span>BTC/FX</span><span>16%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Setup Spotlight Card (Case Study) -->
+                <div class="reveal inst-card rounded-3xl p-6 sm:p-8 mb-10 border-emeraldBull/20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left: Commentary & Specs -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldBull/15 border border-emeraldBull/30 text-[11px] font-mono font-semibold text-emeraldBull tracking-wider">
+                                FEATURED EXECUTION • H1 TIMEFRAME
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-iceWhite leading-snug">
+                                US100 (E-mini Nasdaq 100) — Short Setup
+                            </h3>
+
+                            <!-- Metrics Pills -->
+                            <div class="grid grid-cols-2 gap-3 font-mono">
+                                <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3">
+                                    <div class="text-[10px] text-slateMuted uppercase">Position</div>
+                                    <div class="text-sm font-bold text-rose-400 mt-0.5">SELL 0.10 Lot</div>
+                                </div>
+                                <div class="bg-obsidian/80 border border-emeraldBull/30 rounded-xl p-3">
+                                    <div class="text-[10px] text-slateMuted uppercase">Realized P/L</div>
+                                    <div class="text-sm font-bold text-emeraldBull mt-0.5 tabular-nums">+$1,227.92 USD</div>
+                                </div>
+                                <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3">
+                                    <div class="text-[10px] text-slateMuted uppercase">Risk Control</div>
+                                    <div class="text-xs font-semibold text-iceWhite mt-0.5" data-i18n="spot_sl">Stop Loss Terdefinisi (SL)</div>
+                                </div>
+                                <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3">
+                                    <div class="text-[10px] text-slateMuted uppercase">Execution</div>
+                                    <div class="text-xs font-semibold text-iceWhite mt-0.5">September 2026</div>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="spot_commentary">
+                                Konfluensi bias makro risk-off dan penolakan pada area supply H1 di kisaran 30,878 memicu eksekusi short dengan batas stop-loss terdefinisi di atas struktur swing high. Momentum bearish terkonfirmasi hingga area target 30,176, menghasilkan rasio risk-to-reward yang optimal.
+                            </p>
+                        </div>
+
+                        <!-- Right: Stylized SVG H1 Candlestick Breakdown Chart -->
+                        <div class="lg:col-span-7">
+                            <div class="rounded-2xl bg-obsidian border border-white/10 p-4 sm:p-5 overflow-hidden">
+                                <div class="flex items-center justify-between text-[11px] font-mono text-slateMuted mb-3">
+                                    <span>NASDAQ 100 ($US100i) • H1</span>
+                                    <span class="text-emeraldBull">30,878.0 → 30,176.0 (-702 pts)</span>
+                                </div>
+                                <svg viewBox="0 0 640 280" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Grid Lines -->
+                                    <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                                        <line x1="0" y1="45" x2="570" y2="45"/>
+                                        <line x1="0" y1="100" x2="570" y2="100"/>
+                                        <line x1="0" y1="155" x2="570" y2="155"/>
+                                        <line x1="0" y1="210" x2="570" y2="210"/>
+                                        <line x1="0" y1="260" x2="570" y2="260"/>
+                                    </g>
+
+                                    <!-- Price Scale Right -->
+                                    <g fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">
+                                        <text x="578" y="48">31,020</text>
+                                        <text x="578" y="103">30,878</text>
+                                        <text x="578" y="158">30,620</text>
+                                        <text x="578" y="213">30,380</text>
+                                        <text x="578" y="263">30,176</text>
+                                    </g>
+
+                                    <!-- Stop Loss Zone (Red) -->
+                                    <rect x="195" y="45" width="375" height="55" fill="rgba(244, 63, 94, 0.08)"/>
+                                    <line x1="195" y1="45" x2="570" y2="45" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="5 4"/>
+                                    <rect x="205" y="25" width="96" height="18" rx="4" fill="rgba(244,63,94,0.2)"/>
+                                    <text x="213" y="37" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">STOP LOSS (SL)</text>
+
+                                    <!-- Profit Zone (Emerald) -->
+                                    <rect x="195" y="100" width="375" height="160" fill="rgba(16, 185, 129, 0.08)"/>
+                                    <line x1="195" y1="100" x2="570" y2="100" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4"/>
+                                    <line x1="195" y1="260" x2="570" y2="260" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+                                    <!-- Profit Zone Badge -->
+                                    <rect x="405" y="168" width="148" height="24" rx="5" fill="rgba(16, 185, 129, 0.2)" stroke="rgba(16, 185, 129, 0.45)"/>
+                                    <text x="415" y="183" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">PROFIT ZONE +$1,227.92</text>
+
+                                    <!-- Candlesticks (Pre-entry consolidation) -->
+                                    <g>
+                                        <!-- Bullish buildup -->
+                                        <line x1="35" y1="130" x2="35" y2="175" stroke="#10B981" stroke-width="1.5"/>
+                                        <rect x="30" y="140" width="10" height="25" rx="1.5" fill="#10B981"/>
+
+                                        <line x1="65" y1="115" x2="65" y2="152" stroke="#10B981" stroke-width="1.5"/>
+                                        <rect x="60" y="122" width="10" height="22" rx="1.5" fill="#10B981"/>
+
+                                        <line x1="95" y1="102" x2="95" y2="135" stroke="#10B981" stroke-width="1.5"/>
+                                        <rect x="90" y="108" width="10" height="18" rx="1.5" fill="#10B981"/>
+
+                                        <line x1="125" y1="88" x2="125" y2="122" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="120" y="96" width="10" height="18" rx="1.5" fill="#F43F5E"/>
+
+                                        <line x1="155" y1="78" x2="155" y2="112" stroke="#10B981" stroke-width="1.5"/>
+                                        <rect x="150" y="88" width="10" height="16" rx="1.5" fill="#10B981"/>
+
+                                        <!-- Supply rejection wick -->
+                                        <line x1="185" y1="62" x2="185" y2="108" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="180" y="86" width="10" height="16" rx="1.5" fill="#F43F5E"/>
+                                    </g>
+
+                                    <!-- Entry Marker -->
+                                    <circle cx="215" cy="100" r="5" fill="#F8FAFC" stroke="#10B981" stroke-width="2.5"/>
+                                    <rect x="226" y="88" width="118" height="20" rx="4" fill="#0D1320" stroke="rgba(255,255,255,0.2)"/>
+                                    <text x="234" y="101" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">SELL ENTRY ~30,878</text>
+
+                                    <!-- Bearish Breakdown Candles -->
+                                    <g>
+                                        <line x1="215" y1="95" x2="215" y2="142" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="210" y="100" width="10" height="34" rx="1.5" fill="#F43F5E"/>
+
+                                        <line x1="245" y1="128" x2="245" y2="168" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="240" y="134" width="10" height="28" rx="1.5" fill="#F43F5E"/>
+
+                                        <line x1="275" y1="148" x2="275" y2="176" stroke="#10B981" stroke-width="1.5"/>
+                                        <rect x="270" y="154" width="10" height="14" rx="1.5" fill="#10B981"/>
+
+                                        <line x1="305" y1="150" x2="305" y2="198" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="300" y="156" width="10" height="34" rx="1.5" fill="#F43F5E"/>
+
+                                        <line x1="335" y1="184" x2="335" y2="225" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="330" y="190" width="10" height="28" rx="1.5" fill="#F43F5E"/>
+
+                                        <line x1="365" y1="205" x2="365" y2="232" stroke="#10B981" stroke-width="1.5"/>
+                                        <rect x="360" y="212" width="10" height="12" rx="1.5" fill="#10B981"/>
+
+                                        <line x1="395" y1="210" x2="395" y2="262" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="390" y="216" width="10" height="40" rx="1.5" fill="#F43F5E"/>
+
+                                        <line x1="425" y1="245" x2="425" y2="268" stroke="#F43F5E" stroke-width="1.5"/>
+                                        <rect x="420" y="250" width="10" height="12" rx="1.5" fill="#F43F5E"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filterable Verified Trade History Table -->
+                <div class="reveal inst-card rounded-3xl overflow-hidden">
+                    <div class="p-5 sm:p-6 border-b border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-iceWhite" data-i18n="table_title">Riwayat Transaksi Terverifikasi (MT5)</h3>
+                            <p class="text-xs text-slateMuted mt-0.5" data-i18n="table_sub">Filter berdasarkan instrumen atau posisi profit tertinggi</p>
+                        </div>
+
+                        <!-- Filter Buttons -->
+                        <div id="tradeFilters" class="flex flex-wrap gap-2">
+                            <button data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emeraldBull text-obsidian transition-all" data-i18n="filter_all">Semua</button>
+                            <button data-filter="US100" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian border border-white/10 text-slateMuted hover:text-iceWhite transition-all">US100</button>
+                            <button data-filter="GOLD" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian border border-white/10 text-slateMuted hover:text-iceWhite transition-all">GOLD</button>
+                            <button data-filter="US30" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian border border-white/10 text-slateMuted hover:text-iceWhite transition-all">US30</button>
+                            <button data-filter="BTCUSD" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian border border-white/10 text-slateMuted hover:text-iceWhite transition-all">BTCUSD</button>
+                            <button data-filter="TOP" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian border border-goldAccent/30 text-goldAccent hover:bg-goldAccent/10 transition-all" data-i18n="filter_top">Top Profit</button>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-obsidian/70 border-b border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-slateMuted">
+                                    <th class="py-3.5 px-5" data-i18n="th_date">Tanggal</th>
+                                    <th class="py-3.5 px-4" data-i18n="th_symbol">Instrumen</th>
+                                    <th class="py-3.5 px-4" data-i18n="th_type">Tipe</th>
+                                    <th class="py-3.5 px-4">Lot</th>
+                                    <th class="py-3.5 px-4" data-i18n="th_price">Harga (Entry → Exit)</th>
+                                    <th class="py-3.5 px-5 text-right" data-i18n="th_profit">Profit (USD)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tradeTableBody" class="divide-y divide-white/[0.05] font-mono text-xs sm:text-sm tabular-nums">
+                                <!-- Rendered dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Transparency Note -->
+                    <div class="p-4 sm:px-6 bg-obsidian/60 border-t border-white/[0.06] text-[11px] sm:text-xs text-slateMuted leading-relaxed" data-i18n="table_note">
+                        Riwayat transaksi di atas merupakan cuplikan posisi terealisasi dari akun MetaTrader 5 (Juli – Desember 2026) dengan total saldo bersih +$591.68 (Deposit $4,457.00 | Withdrawal $4,116.00 | Balance $932.68). Kinerja masa lalu tidak menjamin hasil di masa depan.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: PENGALAMAN, SERTIFIKASI, PENDIDIKAN & KEAHLIAN
+        ========================================================== -->
+        <section id="experience" class="py-20 border-t border-white/[0.06] scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-10">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest text-emeraldBull mb-2" data-i18n="exp_kicker">04 // Latar Belakang &amp; Kredensial</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-iceWhite tracking-tight" data-i18n="exp_title">Pengalaman, Sertifikasi &amp; Pendidikan</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Column: Experience & Certification -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Experience Card -->
+                        <div class="reveal inst-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold text-iceWhite">Independent Market Analyst &amp; Trader</h3>
+                                    <p class="text-xs font-mono text-emeraldBull mt-0.5" data-i18n="exp_role_sub">Riset Pasar Independen • Eksekusi Multi-Aset</p>
+                                </div>
+                                <span class="font-mono text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 w-fit">2023 – 2026</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emeraldBull shrink-0"></span>
+                                    <span data-i18n="exp_b1">Melakukan riset pasar keuangan global secara mandiri mencakup indeks saham AS (US100, US30, US500), komoditas emas (XAUUSD), dan aset kripto.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emeraldBull shrink-0"></span>
+                                    <span data-i18n="exp_b2">Mengintegrasikan pendekatan analisis multidimensi: makroekonomi, fundamental, teknikal multi-timeframe, serta psikologi pasar dalam menyusun skenario trading.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-emeraldBull shrink-0"></span>
+                                    <span data-i18n="exp_b3">Menjalankan praktik trading live &amp; evaluasi secara intensif selama 6 bulan terakhir dengan disiplin manajemen risiko asimetris dan pencatatan kinerja terukur.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Gold-Accented Certification Card -->
+                        <div class="reveal gold-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldAccent shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[11px] uppercase tracking-widest text-goldAccent font-semibold" data-i18n="cert_badge">Sertifikasi Resmi</span>
+                                    <h3 class="text-lg sm:text-xl font-bold text-iceWhite mt-1">Maven Trading Group</h3>
+                                    <p class="text-sm text-slate-300 mt-1">Certificate of Completion – Trading Evaluation Challenge</p>
+                                    <p class="text-xs text-slateMuted mt-2.5 leading-relaxed" data-i18n="cert_desc">
+                                        Menyelesaikan tahapan evaluasi trading dengan memenuhi target profit serta aturan batas drawdown dan manajemen risiko yang ketat.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Education Timeline & Core Competencies -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Education Timeline -->
+                        <div class="reveal inst-card rounded-2xl p-6 sm:p-7">
+                            <h3 class="text-base sm:text-lg font-bold text-iceWhite mb-5 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-emeraldBull" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                                </svg>
+                                <span data-i18n="edu_title">Pendidikan</span>
+                            </h3>
+
+                            <div class="relative pl-5 border-l border-white/10 space-y-6">
+                                <div class="relative">
+                                    <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-emeraldBull ring-4 ring-obsidian"></span>
+                                    <div class="font-mono text-xs text-emeraldBull" data-i18n="edu_1_year">2024 – Sekarang</div>
+                                    <div class="text-sm sm:text-base font-bold text-iceWhite mt-0.5">SMAN 2 Bogor</div>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+                                    <div class="font-mono text-xs text-slateMuted">2021 – 2024</div>
+                                    <div class="text-sm sm:text-base font-semibold text-slate-200 mt-0.5">SMPN Al Azhar 19</div>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-600 ring-4 ring-obsidian"></span>
+                                    <div class="font-mono text-xs text-slateMuted">2014 – 2020</div>
+                                    <div class="text-sm sm:text-base font-semibold text-slate-300 mt-0.5">SDN Al Azhar 27</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Competencies / Skills Pills -->
+                        <div class="reveal inst-card rounded-2xl p-6 sm:p-7">
+                            <h3 class="text-base sm:text-lg font-bold text-iceWhite mb-4" data-i18n="skills_title">Kompetensi Utama</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs font-medium text-slate-200 hover:border-emeraldBull/50 transition-colors">Financial Market Analysis</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs font-medium text-slate-200 hover:border-emeraldBull/50 transition-colors">Macroeconomic Analysis</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs font-medium text-slate-200 hover:border-emeraldBull/50 transition-colors">Fundamental Analysis</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs font-medium text-slate-200 hover:border-emeraldBull/50 transition-colors">Technical Analysis</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs font-medium text-slate-200 hover:border-emeraldBull/50 transition-colors">Market Psychology Analysis</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs font-medium text-slate-200 hover:border-emeraldBull/50 transition-colors">Analytical Thinking</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs font-medium text-slate-200 hover:border-emeraldBull/50 transition-colors">Decision Making</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: CONTACT & COLLABORATION
+        ========================================================== -->
+        <section id="contact" class="py-20 border-t border-white/[0.06] scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-10">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest text-emeraldBull mb-2" data-i18n="contact_kicker">05 // Diskusi &amp; Kolaborasi</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-iceWhite tracking-tight" data-i18n="contact_title">Hubungi Saya</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Executive Contact Card -->
+                    <div class="reveal lg:col-span-5 inst-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-iceWhite mb-2" data-i18n="contact_card_title">Saluran Komunikasi Langsung</h3>
+                            <p class="text-sm text-slateMuted leading-relaxed" data-i18n="contact_card_desc">
+                                Terbuka untuk diskusi riset pasar keuangan, kolaborasi analitis, serta peluang pengembangan profesional.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Email Item -->
+                            <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-mono uppercase text-slateMuted">Email</div>
+                                    <a href="mailto:fikrisukses78@gmail.com" class="text-sm font-mono text-iceWhite hover:text-emeraldBull transition-colors truncate block">
+                                        fikrisukses78@gmail.com
+                                    </a>
+                                </div>
+                                <button type="button" onclick="copyToClipboard('fikrisukses78@gmail.com', 'Email')"
+                                    class="shrink-0 px-3 py-1.5 rounded-lg bg-charcoal hover:bg-charcoalLight border border-white/10 text-xs font-mono text-slate-300 hover:text-iceWhite transition-colors">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- WhatsApp / Phone Item -->
+                            <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-mono uppercase text-slateMuted">WhatsApp / Phone</div>
+                                    <a href="https://wa.me/6285545135582" target="_blank" rel="noopener noreferrer"
+                                        class="text-sm font-mono text-iceWhite hover:text-emeraldBull transition-colors block">
+                                        +62 855-4513-5582
+                                    </a>
+                                </div>
+                                <button type="button" onclick="copyToClipboard('+62 855-4513-5582', 'WhatsApp')"
+                                    class="shrink-0 px-3 py-1.5 rounded-lg bg-charcoal hover:bg-charcoalLight border border-white/10 text-xs font-mono text-slate-300 hover:text-iceWhite transition-colors">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- Location Item -->
+                            <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-emeraldBull/10 border border-emeraldBull/25 flex items-center justify-center text-emeraldBull shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] font-mono uppercase text-slateMuted" data-i18n="loc_label">Lokasi</div>
+                                    <div class="text-sm font-semibold text-iceWhite">Bogor, Indonesia</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Message Composer -->
+                    <div class="reveal lg:col-span-7 inst-card rounded-3xl p-6 sm:p-8">
+                        <h3 class="text-lg font-bold text-iceWhite mb-5" data-i18n="form_title">Kirim Pesan Cepat</h3>
+                        <form id="contactForm" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="senderName" class="block text-xs font-mono uppercase text-slateMuted mb-1.5" data-i18n="form_name">Nama Anda</label>
+                                    <input id="senderName" type="text" required placeholder="Nama lengkap / Institusi"
+                                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-emeraldBull focus:outline-none text-sm text-iceWhite placeholder-slate-600 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="senderTopic" class="block text-xs font-mono uppercase text-slateMuted mb-1.5" data-i18n="form_topic">Topik</label>
+                                    <select id="senderTopic"
+                                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-emeraldBull focus:outline-none text-sm text-iceWhite transition-colors">
+                                        <option value="Riset Pasar">Riset Pasar</option>
+                                        <option value="Peluang Magang">Peluang Magang</option>
+                                        <option value="Kolaborasi">Kolaborasi</option>
+                                        <option value="Diskusi Trading">Diskusi Trading</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="senderMessage" class="block text-xs font-mono uppercase text-slateMuted mb-1.5" data-i18n="form_msg">Pesan</label>
+                                <textarea id="senderMessage" rows="4" required placeholder="Tulis pesan atau detail diskusi Anda di sini..."
+                                    class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-emeraldBull focus:outline-none text-sm text-iceWhite placeholder-slate-600 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="button" onclick="sendViaWhatsApp()"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emeraldBull hover:bg-emerald-400 text-obsidian font-bold text-sm transition-all shadow-lg shadow-emeraldBull/20">
+                                    <span data-i18n="btn_wa">Kirim via WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="sendViaEmail()"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-charcoal hover:bg-charcoalLight border border-white/15 hover:border-white/30 text-iceWhite font-semibold text-sm transition-all">
+                                    <span data-i18n="btn_email">Kirim via Email</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="border-t border-white/[0.06] py-8 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted font-mono">
+            <p>© 2026 Muhammad Fikri Fauzan — Independent Financial Market Analyst &amp; Trader. Built with precision.</p>
+            <div class="flex items-center gap-4">
+                <a href="#about" class="hover:text-iceWhite transition-colors">Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION (No alert() used)
+    ========================================================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3">
+        <div class="px-4 py-3 rounded-xl bg-charcoal border border-emeraldBull/40 shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-mono text-iceWhite">
+            <span class="w-2 h-2 rounded-full bg-emeraldBull"></span>
+            <span id="toastText">Berhasil disalin</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         APPLICATION JAVASCRIPT
+    ========================================================== -->
+    <script>
+        /* =========================================================
+           1. VERIFIED MT5 TRADE DATA
+        ========================================================== */
+        const verifiedTrades = [
+            { date: '2026-11-23', symbol: '$US100i', cat: 'US100', type: 'BUY',  lot: '0.01', entry: '25,612.3', exit: '26,957.4', profit: 1345.10 },
+            { date: '2026-11-05', symbol: '$US100i', cat: 'US100', type: 'SELL', lot: '0.01', entry: '28,219.0', exit: '27,186.5', profit: 1032.50 },
+            { date: '2026-07-17', symbol: '$US100i', cat: 'US100', type: 'BUY',  lot: '0.05', entry: '28,268.0', exit: '28,437.8', profit: 849.00 },
+            { date: '2026-10-29', symbol: '$US100i', cat: 'US100', type: 'SELL', lot: '0.01', entry: '29,565.0', exit: '28,896.7', profit: 668.30 },
+            { date: '2026-11-25', symbol: '$US100i', cat: 'US100', type: 'SELL', lot: '0.02', entry: '25,381.4', exit: '25,110.1', profit: 542.60 },
+            { date: '2026-07-14', symbol: '$US100i', cat: 'US100', type: 'SELL', lot: '0.07', entry: '29,857.1', exit: '29,799.5', profit: 403.20 },
+            { date: '2026-09-22', symbol: '$US100i', cat: 'US100', type: 'SELL', lot: '0.01', entry: '30,757.8', exit: '30,379.5', profit: 378.30 },
+            { date: '2026-08-04', symbol: '$US100i', cat: 'US100', type: 'BUY',  lot: '0.01', entry: '29,085.3', exit: '29,205.2', profit: 119.90 },
+            { date: '2026-07-23', symbol: '$US100i', cat: 'US100', type: 'BUY',  lot: '0.01', entry: '28,544.1', exit: '28,660.9', profit: 116.80 },
+            { date: '2026-07-31', symbol: '$US100i', cat: 'US100', type: 'BUY',  lot: '0.01', entry: '28,770.0', exit: '28,883.5', profit: 113.50 },
+            { date: '2026-07-13', symbol: 'GOLDI',   cat: 'GOLD',  type: 'SELL', lot: '0.10', entry: '4,085.94', exit: '4,075.78', profit: 101.60 },
+            { date: '2026-11-11', symbol: '$US100i', cat: 'US100', type: 'SELL', lot: '0.01', entry: '28,128.3', exit: '28,028.2', profit: 100.10 },
+            { date: '2026-08-21', symbol: '$US100i', cat: 'US100', type: 'BUY',  lot: '0.01', entry: '29,251.9', exit: '29,337.3', profit: 85.40 },
+            { date: '2026-07-17', symbol: 'GOLDI',   cat: 'GOLD',  type: 'BUY',  lot: '0.01', entry: '3,971.11', exit: '3,995.54', profit: 24.43 },
+            { date: '2026-07-20', symbol: '$US30i',  cat: 'US30',  type: 'BUY',  lot: '0.01', entry: '52,142.4', exit: '52,166.6', profit: 24.20 },
+            { date: '2026-09-14', symbol: '$US30i',  cat: 'US30',  type: 'SELL', lot: '0.01', entry: '52,542.2', exit: '52,523.8', profit: 18.40 },
+            { date: '2026-09-01', symbol: 'BTCUSDI', cat: 'BTCUSD',type: 'SELL', lot: '0.02', entry: '78,784.50',exit: '78,357.50',profit: 8.54 }
+        ];
+
+        function renderTrades(filter = 'ALL') {
+            const tbody = document.getElementById('tradeTableBody');
+            let filtered = verifiedTrades;
+
+            if (filter === 'TOP') {
+                filtered = [...verifiedTrades].sort((a, b) => b.profit - a.profit).slice(0, 7);
+            } else if (filter !== 'ALL') {
+                filtered = verifiedTrades.filter(t => t.cat === filter);
+            }
+
+            tbody.innerHTML = filtered.map(t => {
+                const isBuy = t.type === 'BUY';
+                const typeBadge = isBuy
+                    ? 'bg-emeraldBull/15 text-emeraldBull border border-emeraldBull/30'
+                    : 'bg-rose-500/15 text-rose-400 border border-rose-500/30';
+                const isGold = t.cat === 'GOLD';
+                const symbolClass = isGold ? 'text-goldAccent font-semibold' : 'text-iceWhite font-semibold';
+
+                return `
+                    <tr class="hover:bg-white/[0.025] transition-colors">
+                        <td class="py-3.5 px-5 text-slateMuted whitespace-nowrap">${t.date}</td>
+                        <td class="py-3.5 px-4 ${symbolClass} whitespace-nowrap">${t.symbol}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${typeBadge}">${t.type}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-300">${t.lot}</td>
+                        <td class="py-3.5 px-4 text-slate-300 whitespace-nowrap">${t.entry} <span class="text-slate-600 mx-1">→</span> ${t.exit}</td>
+                        <td class="py-3.5 px-5 text-right font-bold text-emeraldBull whitespace-nowrap">+$${t.profit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Filter Button Listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-emeraldBull', 'text-obsidian');
+                    b.classList.add('bg-obsidian', 'border', 'border-white/10', 'text-slateMuted');
+                });
+                btn.classList.remove('bg-obsidian', 'border', 'border-white/10', 'text-slateMuted');
+                btn.classList.add('bg-emeraldBull', 'text-obsidian');
+                renderTrades(btn.dataset.filter);
+            });
+        });
+
+        /* =========================================================
+           2. BILINGUAL (ID / EN) TRANSLATION ENGINE
+        ========================================================== */
+        const translations = {
+            id: {
+                nav_about: 'Profil',
+                nav_methodology: 'Metodologi',
+                nav_track: 'Track Record',
+                nav_experience: 'Pengalaman',
+                nav_contact: 'Kontak',
+                nav_cta: 'Hubungi Saya',
+                hero_pill: 'Independent Financial Market Analyst & Trader • 2023 – Present',
+                hero_subtitle: 'Menganalisis pasar keuangan global melalui pendekatan multidimensi—mengintegrasikan makroekonomi, fundamental, teknikal, dan psikologi pasar untuk pengambilan keputusan berbasis data.',
+                hero_cta_primary: 'Lihat Track Record',
+                hero_cta_secondary: 'Hubungi Saya',
+                stat1_tag: 'Pengalaman',
+                stat1_val: '2–3 Tahun',
+                stat1_desc: 'Riset & Analisis Pasar (2023–2026)',
+                stat2_tag: 'Realized P/L',
+                stat2_desc: 'Net Realized Profit (Jul–Des 2026)',
+                stat3_tag: 'Likuiditas',
+                stat3_desc: 'Total Withdrawal Terealisasi',
+                stat4_tag: 'Sertifikasi',
+                stat4_desc: 'Certified Evaluation Challenge',
+                about_kicker: '01 // Profil Eksekutif',
+                about_title: 'Riset Terstruktur & Disiplin Eksekusi',
+                about_bio: 'Pelajar SMAN 2 Bogor dengan pengalaman mempelajari dan menganalisis pasar keuangan secara mandiri selama 2–3 tahun (2023–2026) serta praktik trading intensif selama 6 bulan terakhir. Berfokus pada riset pasar keuangan, analisis perilaku pasar, serta pengambilan keputusan yang disiplin dan terukur.',
+                meth_kicker: '02 // Kerangka Analisis',
+                meth_title: 'Metodologi Multidimensi 4 Pilar',
+                meth_sub: 'Setiap keputusan transaksi dibangun di atas konfluensi konteks makro, katalis fundamental, struktur harga, dan kontrol risiko asimetris.',
+                pillar1_desc: 'Memetakan siklus ekonomi global, kebijakan bank sentral, suku bunga, dan sentimen risk-on/risk-off sebagai konteks utama pergerakan indeks dan komoditas.',
+                pillar2_desc: 'Mengidentifikasi katalis ekonomi utama, rilis data makro (inflasi, tenaga kerja, kebijakan moneter), serta dampaknya terhadap valuasi instrumen.',
+                pillar3_desc: 'Pembacaan struktur pasar multi-timeframe (termasuk eksekusi H1), identifikasi likuiditas, area supply-demand, dan momentum price action.',
+                pillar4_desc: 'Pengelolaan risiko asimetris (Asymmetric Risk-to-Reward): menjaga batas kerugian tetap ketat dengan stop-loss terukur sambil memaksimalkan posisi profit saat tren terkonfirmasi.',
+                track_kicker: '03 // Kinerja Terverifikasi',
+                track_title: 'Trading Track Record & Analytics',
+                track_badge: 'Periode Praktik Intensif: Juli – Desember 2026 (MT5 Record)',
+                kpi_net: 'Net Profit',
+                kpi_dep: 'Total Deposit',
+                kpi_wd: 'Total Withdrawal',
+                kpi_bal: 'Current Balance',
+                kpi_peak: 'Peak Single Trade',
+                chart1_title: 'Highlight Eksekusi & Asymmetric Risk-to-Reward',
+                chart1_sub: 'Perbandingan top realized winning trades vs rentang stop-loss terkontrol (-$143 s/d -$157)',
+                chart2_title: 'Fokus Instrumen Pasar',
+                chart2_sub: 'Distribusi eksposur utama pada indeks AS, komoditas emas, dan kripto',
+                spot_sl: 'Stop Loss Terdefinisi (SL)',
+                spot_commentary: 'Konfluensi bias makro risk-off dan penolakan pada area supply H1 di kisaran 30,878 memicu eksekusi short dengan batas stop-loss terdefinisi di atas struktur swing high. Momentum bearish terkonfirmasi hingga area target 30,176, menghasilkan rasio risk-to-reward yang optimal.',
+                table_title: 'Riwayat Transaksi Terverifikasi (MT5)',
+                table_sub: 'Filter berdasarkan instrumen atau posisi profit tertinggi',
+                filter_all: 'Semua',
+                filter_top: 'Top Profit',
+                th_date: 'Tanggal',
+                th_symbol: 'Instrumen',
+                th_type: 'Tipe',
+                th_price: 'Harga (Entry → Exit)',
+                th_profit: 'Profit (USD)',
+                table_note: 'Riwayat transaksi di atas merupakan cuplikan posisi terealisasi dari akun MetaTrader 5 (Juli – Desember 2026) dengan total saldo bersih +$591.68 (Deposit $4,457.00 | Withdrawal $4,116.00 | Balance $932.68). Kinerja masa lalu tidak menjamin hasil di masa depan.',
+                exp_kicker: '04 // Latar Belakang & Kredensial',
+                exp_title: 'Pengalaman, Sertifikasi & Pendidikan',
+                exp_role_sub: 'Riset Pasar Independen • Eksekusi Multi-Aset',
+                exp_b1: 'Melakukan riset pasar keuangan global secara mandiri mencakup indeks saham AS (US100, US30, US500), komoditas emas (XAUUSD), dan aset kripto.',
+                exp_b2: 'Mengintegrasikan pendekatan analisis multidimensi: makroekonomi, fundamental, teknikal multi-timeframe, serta psikologi pasar dalam menyusun skenario trading.',
+                exp_b3: 'Menjalankan praktik trading live & evaluasi secara intensif selama 6 bulan terakhir dengan disiplin manajemen risiko asimetris dan pencatatan kinerja terukur.',
+                cert_badge: 'Sertifikasi Resmi',
+                cert_desc: 'Menyelesaikan tahapan evaluasi trading dengan memenuhi target profit serta aturan batas drawdown dan manajemen risiko yang ketat.',
+                edu_title: 'Pendidikan',
+                edu_1_year: '2024 – Sekarang',
+                skills_title: 'Kompetensi Utama',
+                contact_kicker: '05 // Diskusi & Kolaborasi',
+                contact_title: 'Hubungi Saya',
+                contact_card_title: 'Saluran Komunikasi Langsung',
+                contact_card_desc: 'Terbuka untuk diskusi riset pasar keuangan, kolaborasi analitis, serta peluang pengembangan profesional.',
+                loc_label: 'Lokasi',
+                form_title: 'Kirim Pesan Cepat',
+                form_name: 'Nama Anda',
+                form_topic: 'Topik',
+                form_msg: 'Pesan',
+                btn_wa: 'Kirim via WhatsApp',
+                btn_email: 'Kirim via Email'
+            },
+            en: {
+                nav_about: 'Profile',
+                nav_methodology: 'Methodology',
+                nav_track: 'Track Record',
+                nav_experience: 'Experience',
+                nav_contact: 'Contact',
+                nav_cta: 'Contact Me',
+                hero_pill: 'Independent Financial Market Analyst & Trader • 2023 – Present',
+                hero_subtitle: 'Analyzing global financial markets through a multidimensional framework—integrating macroeconomics, fundamentals, technical structure, and market psychology for data-driven execution.',
+                hero_cta_primary: 'View Track Record',
+                hero_cta_secondary: 'Contact Me',
+                stat1_tag: 'Experience',
+                stat1_val: '2–3 Years',
+                stat1_desc: 'Market Research & Analysis (2023–2026)',
+                stat2_tag: 'Realized P/L',
+                stat2_desc: 'Net Realized Profit (Jul–Dec 2026)',
+                stat3_tag: 'Liquidity',
+                stat3_desc: 'Total Realized Withdrawals',
+                stat4_tag: 'Certification',
+                stat4_desc: 'Certified Evaluation Challenge',
+                about_kicker: '01 // Executive Profile',
+                about_title: 'Structured Research & Execution Discipline',
+                about_bio: 'Student at SMAN 2 Bogor with 2–3 years of independent financial market research and analysis experience (2023–2026), complemented by 6 months of intensive live trading practice. Focused on financial market research, market behavior analysis, and disciplined, risk-measured decision making.',
+                meth_kicker: '02 // Analytical Framework',
+                meth_title: '4-Pillar Multidimensional Methodology',
+                meth_sub: 'Every trade decision is built upon the confluence of macro context, fundamental catalysts, price structure, and asymmetric risk control.',
+                pillar1_desc: 'Mapping global economic cycles, central bank policy, interest rates, and risk-on/risk-off sentiment as primary drivers for indices and commodities.',
+                pillar2_desc: 'Identifying key economic catalysts, macroeconomic data releases (inflation, labor, monetary policy), and their impact on asset valuation.',
+                pillar3_desc: 'Multi-timeframe market structure analysis (including H1 execution), liquidity mapping, supply-demand zones, and price action momentum.',
+                pillar4_desc: 'Asymmetric Risk-to-Reward management: keeping downside tightly capped with predefined stop-losses while maximizing upside on confirmed trends.',
+                track_kicker: '03 // Verified Performance',
+                track_title: 'Trading Track Record & Analytics',
+                track_badge: 'Intensive Practice Period: July – December 2026 (MT5 Record)',
+                kpi_net: 'Net Profit',
+                kpi_dep: 'Total Deposit',
+                kpi_wd: 'Total Withdrawal',
+                kpi_bal: 'Current Balance',
+                kpi_peak: 'Peak Single Trade',
+                chart1_title: 'Execution Highlights & Asymmetric Risk-to-Reward',
+                chart1_sub: 'Top realized winning trades contrasted against typical capped stop-loss range (-$143 to -$157)',
+                chart2_title: 'Market Instrument Focus',
+                chart2_sub: 'Primary exposure across US equity indices, gold commodities, and digital assets',
+                spot_sl: 'Predefined Stop Loss (SL)',
+                spot_commentary: 'Confluence of risk-off macro bias and rejection at the H1 supply zone around 30,878 triggered a short execution with a predefined stop-loss above the swing high. Bearish momentum extended cleanly to 30,176, capturing an optimal asymmetric risk-to-reward profile.',
+                table_title: 'Verified Trade History (MT5)',
+                table_sub: 'Filter by market instrument or top realized profits',
+                filter_all: 'All',
+                filter_top: 'Top Profit',
+                th_date: 'Date',
+                th_symbol: 'Instrument',
+                th_type: 'Type',
+                th_price: 'Price (Entry → Exit)',
+                th_profit: 'Profit (USD)',
+                table_note: 'The trade history above represents realized positions from a MetaTrader 5 account (July – December 2026) with a net profit of +$591.68 (Deposit $4,457.00 | Withdrawal $4,116.00 | Balance $932.68). Past performance is not indicative of future results.',
+                exp_kicker: '04 // Background & Credentials',
+                exp_title: 'Experience, Certification & Education',
+                exp_role_sub: 'Independent Market Research • Multi-Asset Execution',
+                exp_b1: 'Conducted independent global financial market research covering US equity indices (US100, US30, US500), Gold (XAUUSD), and crypto assets.',
+                exp_b2: 'Integrated a multidimensional analytical framework combining macroeconomics, fundamentals, multi-timeframe technicals, and market psychology.',
+                exp_b3: 'Executed 6 months of intensive live and evaluated trading with strict asymmetric risk management and transparent performance journaling.',
+                cert_badge: 'Official Certification',
+                cert_desc: 'Successfully completed the trading evaluation challenge by meeting profit objectives while adhering to strict drawdown and risk management rules.',
+                edu_title: 'Education',
+                edu_1_year: '2024 – Present',
+                skills_title: 'Core Competencies',
+                contact_kicker: '05 // Discussion & Collaboration',
+                contact_title: 'Get in Touch',
+                contact_card_title: 'Direct Communication Channels',
+                contact_card_desc: 'Open to financial market research discussions, analytical collaborations, and professional development opportunities.',
+                loc_label: 'Location',
+                form_title: 'Quick Message Composer',
+                form_name: 'Your Name',
+                form_topic: 'Topic',
+                form_msg: 'Message',
+                btn_wa: 'Send via WhatsApp',
+                btn_email: 'Send via Email'
+            }
+        };
+
+        let currentLang = 'id';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            // Toggle button styling
+            const btnID = document.getElementById('langID');
+            const btnEN = document.getElementById('langEN');
+            if (lang === 'id') {
+                btnID.className = 'px-2 py-1 rounded-md bg-emeraldBull/20 text-emeraldBull transition-all';
+                btnEN.className = 'px-2 py-1 rounded-md text-slateMuted hover:text-iceWhite transition-all';
+            } else {
+                btnEN.className = 'px-2 py-1 rounded-md bg-emeraldBull/20 text-emeraldBull transition-all';
+                btnID.className = 'px-2 py-1 rounded-md text-slateMuted hover:text-iceWhite transition-all';
+            }
+        }
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            applyLanguage(currentLang === 'id' ? 'en' : 'id');
+        });
+
+        /* =========================================================
+           3. CHART.JS VISUALIZATIONS
+        ========================================================== */
+        function initCharts() {
+            Chart.defaults.color = '#94A3B8';
+            Chart.defaults.font.family = '"JetBrains Mono", monospace';
+
+            // Chart 1: Asymmetric Risk-to-Reward Bar Chart
+            const rrCtx = document.getElementById('rrChart').getContext('2d');
+            new Chart(rrCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Nov 23', 'Nov 05', 'Jul 17', 'Oct 29', 'Nov 25', 'Jul 14', 'Sep 22', 'Avg SL 1', 'Avg SL 2'],
+                    datasets: [{
+                        label: 'Realized P/L ($)',
+                        data: [1345.10, 1032.50, 849.00, 668.30, 542.60, 403.20, 378.30, -143.00, -157.00],
+                        backgroundColor: (ctx) => ctx.raw >= 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(244, 63, 94, 0.85)',
+                        borderColor: (ctx) => ctx.raw >= 0 ? '#10B981' : '#F43F5E',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        maxBarThickness: 36
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0D1320',
+                            borderColor: 'rgba(255,255,255,0.12)',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: (ctx) => {
+                                    const v = ctx.raw;
+                                    return v >= 0 ? ` Profit: +$${v.toFixed(2)}` : ` Capped SL: -$${Math.abs(v).toFixed(2)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: {
+                                font: { size: 10 },
+                                callback: (val) => (val >= 0 ? '+$' + val : '-$' + Math.abs(val))
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Instrument Focus Doughnut
+            const instCtx = document.getElementById('instrumentChart').getContext('2d');
+            new Chart(instCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['US100 (Nasdaq)', 'GOLD (XAUUSD)', 'US30 (Dow)', 'BTCUSD', 'US500 / EURUSD'],
+                    datasets: [{
+                        data: [58, 16, 10, 8, 8],
+                        backgroundColor: ['#10B981', '#D4AF37', '#38BDF8', '#A78BFA', '#475569'],
+                        borderColor: '#0D1320',
+                        borderWidth: 3,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0D1320',
+                            borderColor: 'rgba(255,255,255,0.12)',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.label}: ${ctx.raw}%`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* =========================================================
+           4. CLIPBOARD, TOAST & MESSAGE COMPOSER
+        ========================================================== */
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(currentLang === 'id' ? `${label} berhasil disalin!` : `${label} copied to clipboard!`);
+            } catch (e) {
+                showToast(currentLang === 'id' ? 'Gagal menyalin teks.' : 'Failed to copy text.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function getFormValues() {
+            const name = document.getElementById('senderName').value.trim();
+            const topic = document.getElementById('senderTopic').value;
+            const message = document.getElementById('senderMessage').value.trim();
+            if (!name || !message) {
+                showToast(currentLang === 'id' ? 'Mohon lengkapi nama dan pesan terlebih dahulu.' : 'Please enter your name and message first.');
+                return null;
+            }
+            return { name, topic, message };
+        }
+
+        function sendViaWhatsApp() {
+            const data = getFormValues();
+            if (!data) return;
+            const text = `Halo Fikri Fauzan,%0A%0ASaya *${encodeURIComponent(data.name)}* ingin berdiskusi terkait *${encodeURIComponent(data.topic)}*.%0A%0A${encodeURIComponent(data.message)}`;
+            window.open(`https://wa.me/6285545135582?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function sendViaEmail() {
+            const data = getFormValues();
+            if (!data) return;
+            const subject = encodeURIComponent(`[Portfolio Inquiry] ${data.topic} — ${data.name}`);
+            const body = encodeURIComponent(`Halo Muhammad Fikri Fauzan,\n\nNama: ${data.name}\nTopik: ${data.topic}\n\nPesan:\n${data.message}`);
+            window.location.href = `mailto:fikrisukses78@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        /* =========================================================
+           5. MOBILE MENU & SCROLL REVEAL
+        ========================================================== */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // IntersectionObserver for smooth scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTrades('ALL');
+            initCharts();
+        });
+    </script>
+</body>
+</html>
